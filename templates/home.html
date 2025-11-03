@@ -1,0 +1,326 @@
+{% extends "base.html" %}
+
+{% block title %}PEST-Hub - AI-Powered Agricultural Pest Detection{% endblock %}
+
+{% block additional_styles %}
+<link rel="stylesheet" href="{{ url_for('css_assets', filename='home.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-text scroll-animate-left">
+            <h1 class="hero-title">
+                Protect Your Crops with 
+                <span class="gradient-text">AI-Powered</span> 
+                Pest Detection
+            </h1>
+            <div class="hero-description">
+                <p>Instantly identify agricultural pests with our advanced AI technology. 
+                Get precise identification, treatment recommendations, and preventive measures to 
+                safeguard your harvest and maximize crop yield.</p>
+            </div>
+            <div class="hero-actions">
+                <a href="/classify" class="btn btn-primary btn-large">
+                    <i class="fas fa-camera"></i>
+                    Start Detection
+                </a>
+                <a href="/pests" class="btn btn-outline btn-large">
+                    <i class="fas fa-book"></i>
+                    Browse Pests
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Pest Types</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">&lt;3s</div>
+                    <div class="stat-label">Detection Time</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual scroll-animate-right">
+            <div class="hero-image-container">
+                <img src="{{ url_for('public_assets', filename='images/ui/hero-pest-detection.png') }}" 
+                     alt="AI Pest Detection Technology"
+                     class="hero-image">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="section-header scroll-animate">
+        <h2>Why Choose PEST-Hub?</h2>
+        <p>Advanced technology meets agricultural expertise for comprehensive pest management</p>
+    </div>
+    
+    <div class="features-grid">
+        <div class="feature-card scroll-animate">
+            <div class="feature-icon">
+                <i class="fas fa-microscope"></i>
+            </div>
+            <div class="feature-content">
+                <h3>AI-Powered Detection</h3>
+                <p>Advanced CNN neural network trained on thousands of pest images for accurate identification</p>
+                <ul class="feature-benefits">
+                    <li><i class="fas fa-check"></i> Machine learning accuracy</li>
+                    <li><i class="fas fa-check"></i> Continuous improvement</li>
+                    <li><i class="fas fa-check"></i> Real-time processing</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="feature-card scroll-animate">
+            <div class="feature-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="feature-content">
+                <h3>Crop Protection</h3>
+                <p>Early detection prevents extensive damage, protecting your yield and maximizing profits</p>
+                <ul class="feature-benefits">
+                    <li><i class="fas fa-check"></i> Early intervention</li>
+                    <li><i class="fas fa-check"></i> Damage prevention</li>
+                    <li><i class="fas fa-check"></i> Yield optimization</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="feature-card scroll-animate">
+            <div class="feature-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="feature-content">
+                <h3>Sustainable Farming</h3>
+                <p>Targeted treatment recommendations reduce unnecessary pesticide use for eco-friendly farming</p>
+                <ul class="feature-benefits">
+                    <li><i class="fas fa-check"></i> Organic options</li>
+                    <li><i class="fas fa-check"></i> Reduced chemicals</li>
+                    <li><i class="fas fa-check"></i> Environmental protection</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="feature-card scroll-animate">
+            <div class="feature-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="feature-content">
+                <h3>Instant Results</h3>
+                <p>Get identification and treatment recommendations in seconds, not days or weeks</p>
+                <ul class="feature-benefits">
+                    <li><i class="fas fa-check"></i> Immediate feedback</li>
+                    <li><i class="fas fa-check"></i> Quick decisions</li>
+                    <li><i class="fas fa-check"></i> Time-saving efficiency</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="feature-card scroll-animate">
+            <div class="feature-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="feature-content">
+                <h3>Expert Knowledge</h3>
+                <p>Comprehensive pest information with detailed treatment and prevention strategies</p>
+                <ul class="feature-benefits">
+                    <li><i class="fas fa-check"></i> Professional guidance</li>
+                    <li><i class="fas fa-check"></i> Detailed information</li>
+                    <li><i class="fas fa-check"></i> Best practices</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="feature-card scroll-animate">
+            <div class="feature-icon">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <div class="feature-content">
+                <h3>Easy to Use</h3>
+                <p>Simple upload interface works on any device - no special equipment needed</p>
+                <ul class="feature-benefits">
+                    <li><i class="fas fa-check"></i> User-friendly interface</li>
+                    <li><i class="fas fa-check"></i> Mobile compatible</li>
+                    <li><i class="fas fa-check"></i> No training required</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works-section">
+    <div class="section-header scroll-animate">
+        <h2>How It Works</h2>
+        <p>Three simple steps to protect your crops from pest damage</p>
+    </div>
+    
+    <div class="steps-container">
+        <div class="step-item scroll-animate-scale">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <div class="step-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3>Capture Image</h3>
+                <p>Take a clear photo of the pest using your smartphone or camera</p>
+            </div>
+        </div>
+        
+        <div class="step-connector scroll-animate">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        
+        <div class="step-item scroll-animate-scale">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <div class="step-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI Analysis</h3>
+                <p>Our advanced neural network processes and identifies the pest in seconds</p>
+            </div>
+        </div>
+        
+        <div class="step-connector scroll-animate">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        
+        <div class="step-item scroll-animate-scale">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <div class="step-icon">
+                    <i class="fas fa-prescription-bottle-alt"></i>
+                </div>
+                <h3>Get Treatment</h3>
+                <p>Receive detailed identification, treatment options, and prevention strategies</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pest Gallery Preview -->
+<section class="pest-preview-section">
+    <div class="section-header scroll-animate">
+        <h2>Pest Database</h2>
+        <p>Comprehensive information on agricultural pests commonly found in crops</p>
+    </div>
+    
+    <div class="pest-gallery">
+        <div class="pest-preview-card scroll-animate">
+            <img src="{{ url_for('public_assets', filename='images/pests/ants.jpg') }}" alt="Ants">
+            <div class="pest-info">
+                <h4>Ants</h4>
+                <span class="pest-type">Crawling Pest</span>
+            </div>
+        </div>
+        <div class="pest-preview-card scroll-animate">
+            <img src="{{ url_for('public_assets', filename='images/pests/beetles.jpg') }}" alt="Beetles">
+            <div class="pest-info">
+                <h4>Beetles</h4>
+                <span class="pest-type">Crawling Pest</span>
+            </div>
+        </div>
+        <div class="pest-preview-card scroll-animate">
+            <img src="{{ url_for('public_assets', filename='images/pests/caterpillars.jpg') }}" alt="Caterpillars">
+            <div class="pest-info">
+                <h4>Caterpillars</h4>
+                <span class="pest-type">Larval Pest</span>
+            </div>
+        </div>
+        <div class="pest-preview-card scroll-animate">
+            <img src="{{ url_for('public_assets', filename='images/pests/grasshoppers.jpg') }}" alt="Grasshoppers">
+            <div class="pest-info">
+                <h4>Grasshoppers</h4>
+                <span class="pest-type">Flying Pest</span>
+            </div>
+        </div>
+        <div class="pest-preview-card scroll-animate">
+            <img src="{{ url_for('public_assets', filename='images/pests/moths.jpg') }}" alt="Moths">
+            <div class="pest-info">
+                <h4>Moths</h4>
+                <span class="pest-type">Flying Pest</span>
+            </div>
+        </div>
+        <div class="pest-preview-card scroll-animate">
+            <img src="{{ url_for('public_assets', filename='images/pests/slugs.jpg') }}" alt="Slugs">
+            <div class="pest-info">
+                <h4>Slugs</h4>
+                <span class="pest-type">Soft-bodied</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="gallery-action scroll-animate">
+        <a href="/pests" class="btn btn-secondary">
+            <i class="fas fa-eye"></i>
+            View Complete Directory
+        </a>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-content scroll-animate-scale">
+        <div class="cta-text">
+            <h2>Ready to Protect Your Crops?</h2>
+            <p>Join thousands of farmers using AI technology for smarter pest management</p>
+        </div>
+        <div class="cta-actions">
+            <a href="/classify" class="btn btn-primary btn-large">
+                <i class="fas fa-rocket"></i>
+                Get Started Now
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Scroll Animation with Intersection Observer
+document.addEventListener('DOMContentLoaded', function() {
+    // Create observer for scroll animations
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+                // Optional: Stop observing after animation to improve performance
+                // observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Observe all elements with scroll animation classes
+    const animatedElements = document.querySelectorAll(
+        '.scroll-animate, .scroll-animate-left, .scroll-animate-right, .scroll-animate-scale'
+    );
+    
+    animatedElements.forEach(element => {
+        observer.observe(element);
+    });
+
+    // Animate hero section immediately on page load
+    const heroElements = document.querySelectorAll('.hero-section .scroll-animate-left, .hero-section .scroll-animate-right');
+    heroElements.forEach(element => {
+        setTimeout(() => {
+            element.classList.add('animate-in');
+        }, 200);
+    });
+});
+</script>
+{% endblock %}

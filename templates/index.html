@@ -1,0 +1,336 @@
+{% extends "base.html" %}
+
+{% block title %}PEST-Hub - AI Pest Classification{% endblock %}
+
+{% block additional_styles %}
+<link rel="stylesheet" href="{{ url_for('css_assets', filename='classify.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="classify-container">
+    <!-- Header Section -->
+    <section class="classify-header">
+        <h1>AI Pest Classification</h1>
+        <p class="subtitle">Upload an image to instantly identify agricultural pests with our advanced machine learning technology</p>
+        
+        <!-- Tips Section -->
+        <div class="tips-section">
+            <h3>For Best Results:</h3>
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <i class="fas fa-camera"></i>
+                    <span>Clear, well-lit photos</span>
+                </div>
+                <div class="tip-item">
+                    <i class="fas fa-search-plus"></i>
+                    <span>Close-up view of the pest</span>
+                </div>
+                <div class="tip-item">
+                    <i class="fas fa-eye"></i>
+                    <span>Single pest in focus</span>
+                </div>
+                <div class="tip-item">
+                    <i class="fas fa-image"></i>
+                    <span>High resolution images</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section">
+        <div class="upload-card">
+            <div class="upload-area" id="upload-area">
+                <div class="upload-content">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Upload Pest Image</h3>
+                    <p>Drag and drop your image here, or click to browse</p>
+                    <input type="file" id="file-input" accept="image/*" style="display: none;">
+                    <button type="button" class="btn btn-primary" id="browse-btn">
+                        <i class="fas fa-folder-open"></i>
+                        Choose File
+                    </button>
+                    <div class="upload-formats">
+                        <small>Supported formats: JPG, PNG, JPEG (Max 10MB)</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview Section -->
+    <section class="preview-section" id="preview-section" style="display: none;">
+        <div class="preview-card">
+            <h3>Image Preview</h3>
+            <div class="preview-content">
+                <div class="image-preview">
+                    <img id="preview-image" alt="Uploaded image preview">
+                    <div class="image-details">
+                        <div class="image-size" id="image-size"></div>
+                    </div>
+                </div>
+                <div class="preview-actions">
+                    <button class="btn btn-primary" id="classify-btn">
+                        <i class="fas fa-brain"></i>
+                        Classify Pest
+                    </button>
+                    <button class="btn btn-outline" id="change-image">
+                        <i class="fas fa-sync-alt"></i>
+                        Change Image
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processing Section -->
+    <section class="processing-section" id="processing-section" style="display: none;">
+        <div class="processing-card">
+            <div class="loading-animation">
+                <div class="loading-spinner"></div>
+            </div>
+            <h3>Analyzing Image</h3>
+            <p class="progress-text">Our AI is examining your image...</p>
+            <div class="processing-steps">
+                <div class="step active">
+                    <i class="fas fa-upload"></i>
+                    <span>Image uploaded</span>
+                </div>
+                <div class="step active">
+                    <i class="fas fa-cog"></i>
+                    <span>Processing image</span>
+                </div>
+                <div class="step">
+                    <i class="fas fa-brain"></i>
+                    <span>AI analysis</span>
+                </div>
+                <div class="step">
+                    <i class="fas fa-check"></i>
+                    <span>Complete</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results-section" style="display: none;">
+        <div class="results-card">
+            <div class="results-header">
+                <h2>Classification Results</h2>
+                <div class="confidence-badge" id="confidence-badge"></div>
+            </div>
+            
+            <div class="results-content">
+                <div class="pest-result">
+                    <div class="pest-image">
+                        <img id="result-image" alt="Classified pest">
+                    </div>
+                    <div class="pest-details">
+                        <h3 id="pest-name">Pest Name</h3>
+                        <p class="pest-scientific" id="pest-scientific">Scientific Name</p>
+                        <div class="pest-status">
+                            <span class="status-label" id="pest-status">Classification Status</span>
+                        </div>
+                        <div class="action-buttons">
+                            <a href="#" class="btn btn-primary" id="learn-more-btn">
+                                <i class="fas fa-info-circle"></i>
+                                Learn More
+                            </a>
+                            <button class="btn btn-outline" id="try-again">
+                                <i class="fas fa-redo"></i>
+                                Classify Another
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Global variables
+let selectedFile = null;
+
+// DOM elements
+const fileInput = document.getElementById('file-input');
+const browseBtn = document.getElementById('browse-btn');
+const uploadArea = document.getElementById('upload-area');
+const previewSection = document.getElementById('preview-section');
+const previewImage = document.getElementById('preview-image');
+const imageSize = document.getElementById('image-size');
+const classifyBtn = document.getElementById('classify-btn');
+const changeImageBtn = document.getElementById('change-image');
+const processingSection = document.getElementById('processing-section');
+const resultsSection = document.getElementById('results-section');
+const tryAgainBtn = document.getElementById('try-again');
+
+// Event listeners
+browseBtn.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', handleFileSelect);
+classifyBtn.addEventListener('click', classifyImage);
+changeImageBtn.addEventListener('click', resetForm);
+tryAgainBtn.addEventListener('click', resetForm);
+
+// Drag and drop
+uploadArea.addEventListener('dragover', handleDragOver);
+uploadArea.addEventListener('dragleave', handleDragLeave);
+uploadArea.addEventListener('drop', handleDrop);
+
+function handleDragOver(e) {
+    e.preventDefault();
+    uploadArea.classList.add('dragover');
+}
+
+function handleDragLeave(e) {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+}
+
+function handleDrop(e) {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        handleFileSelect({ target: { files: files } });
+    }
+}
+
+function handleFileSelect(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    
+    // Validate file type
+    if (!file.type.startsWith('image/')) {
+        alert('Please select an image file.');
+        return;
+    }
+    
+    // Validate file size (10MB max)
+    if (file.size > 10 * 1024 * 1024) {
+        alert('File size must be less than 10MB.');
+        return;
+    }
+    
+    selectedFile = file;
+    showPreview(file);
+}
+
+function showPreview(file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        previewImage.src = e.target.result;
+        imageSize.textContent = `${(file.size / 1024 / 1024).toFixed(2)} MB`;
+        previewSection.style.display = 'block';
+        previewSection.scrollIntoView({ behavior: 'smooth' });
+    };
+    reader.readAsDataURL(file);
+}
+
+function classifyImage() {
+    if (!selectedFile) return;
+    
+    // Show processing section
+    processingSection.style.display = 'block';
+    processingSection.scrollIntoView({ behavior: 'smooth' });
+    
+    // Simulate processing steps
+    setTimeout(() => {
+        document.querySelectorAll('.step')[2].classList.add('active');
+    }, 1000);
+    
+    // Send image to server
+    const formData = new FormData();
+    formData.append('file', selectedFile);
+    
+    fetch('/predict', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        setTimeout(() => {
+            document.querySelectorAll('.step')[3].classList.add('active');
+            showResults(data);
+        }, 500);
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error classifying image. Please try again.');
+        resetForm();
+    });
+}
+
+function showResults(data) {
+    // Hide processing section
+    processingSection.style.display = 'none';
+    
+    // Update results
+    document.getElementById('confidence-badge').textContent = data.confidence;
+    document.getElementById('result-image').src = previewImage.src;
+    document.getElementById('pest-name').textContent = data.class_name;
+    
+    // Set scientific name (you might want to add this to your Flask app)
+    const scientificNames = {
+        'Ants': 'Formicidae',
+        'Beetles': 'Coleoptera',
+        'Caterpillars': 'Lepidoptera larvae',
+        'Bees': 'Apidae',
+        'Earthworms': 'Lumbricidae',
+        'Earwigs': 'Dermaptera',
+        'Grasshoppers': 'Orthoptera',
+        'Moths': 'Lepidoptera',
+        'Slugs': 'Gastropoda',
+        'Snails': 'Gastropoda',
+        'Wasps': 'Vespidae',
+        'Weevils': 'Curculionidae'
+    };
+    
+    document.getElementById('pest-scientific').textContent = scientificNames[data.class_name] || '';
+    
+    // Update status with special handling for new pests
+    let statusText = data.is_pest ? 'PEST DETECTED' : 'NOT A PEST';
+    if (data.is_new && data.is_pest) {
+        statusText = '🤖 NEW PEST DETECTED - AI Generated Info';
+    }
+    document.getElementById('pest-status').textContent = statusText;
+    
+    // Set up Learn More button with explicit navigation
+    const learnMoreBtn = document.getElementById('learn-more-btn');
+    learnMoreBtn.href = data.info_url;
+    learnMoreBtn.onclick = function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.href = data.info_url;
+    };
+    
+    // Show results section
+    resultsSection.style.display = 'block';
+    resultsSection.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetForm() {
+    selectedFile = null;
+    fileInput.value = '';
+    previewSection.style.display = 'none';
+    processingSection.style.display = 'none';
+    resultsSection.style.display = 'none';
+    
+    // Reset processing steps
+    document.querySelectorAll('.step').forEach((step, index) => {
+        if (index < 2) {
+            step.classList.add('active');
+        } else {
+            step.classList.remove('active');
+        }
+    });
+    
+    // Scroll to top
+    document.querySelector('.classify-header').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+{% endblock %}

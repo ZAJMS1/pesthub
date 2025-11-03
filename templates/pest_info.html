@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pest.name }} Information - PEST-Hub{% endblock %}
+
+{% block additional_styles %}
+<link rel="stylesheet" href="{{ url_for('css_assets', filename='pest-info.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="navigation-header">
+        <a href="{{ url_for('pest_directory') }}" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to Directory
+        </a>
+    </div>
+
+    <div class="pest-info-container">
+        <div class="main-header">
+            <div class="header-content">
+                <div class="pest-image-wrapper">
+                    {% set known_pests = ['ants.jpg', 'bees.jpg', 'beetles.jpg', 'caterpillars.jpg', 'earthworms.jpg', 'earwigs.jpg', 'grasshoppers.jpg', 'moths.jpg', 'slugs.jpg', 'snails.jpg', 'wasps.jpg', 'weevils.jpg'] %}
+                    {% if pest.image.startswith('dynamic_pests/') %}
+                        <img src="{{ url_for('public_assets', filename='images/' + pest.image) }}" 
+                             alt="{{ pest.name }}"
+                             class="pest-main-image">
+                    {% elif pest.image in known_pests %}
+                    <img src="{{ url_for('public_assets', filename='images/pests/' + pest.image) }}" 
+                         alt="{{ pest.name }}"
+                         class="pest-main-image">
+                    {% else %}
+                        <div class="ai-pest-placeholder">
+                            <i class="fas fa-bug"></i>
+                            <p>AI Detected</p>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="pest-title">
+                    <h1>{{ pest.name }}</h1>
+                    <p class="scientific-name">{{ pest.scientific_name }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="info-card description full-width">
+                <div class="card-header">
+                    <i class="fas fa-info-circle"></i>
+                    <h2>Description</h2>
+                </div>
+                <div class="card-content">
+                    <p>{{ pest.description }}</p>
+                </div>
+            </div>
+
+            <div class="info-card species full-width">
+                <div class="card-header">
+                    <i class="fas fa-dna"></i>
+                    <h2>Common Species</h2>
+                </div>
+                <div class="card-content">
+                    <div class="species-grid">
+                        {% for species in pest.common_species %}
+                        <div class="species-item">
+                            <div class="species-header">
+                                <h3 class="species-name">{{ species.name }}</h3>
+                            </div>
+                            <div class="species-body">
+                                <p class="species-description">{{ species.description }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card symptoms full-width">
+                <div class="card-header">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h2>Damage Symptoms</h2>
+                </div>
+                <div class="card-content symptoms-content">
+                    <div class="symptoms-list">
+                        <ul>
+                            {% for symptom in pest.symptoms %}
+                            <li>{{ symptom }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="damage-image">
+                        {% set damage_image_map = {
+                            'Ants': 'Ants.jpg',
+                            'Bees': 'Bees.jpg',
+                            'Beetles': 'Beetle.jpg',
+                            'Caterpillars': 'Caterpillar.jpg',
+                            'Earthworms': 'Earthworms.jpg',
+                            'Earwigs': 'Earwig.jpg',
+                            'Grasshoppers': 'Grasshopper.jpg',
+                            'Moths': 'Moths.jpg',
+                            'Slugs': 'Slugs.jpg',
+                            'Snails': 'Snails.jpg',
+                            'Wasps': 'Wasps.jpg',
+                            'Weevils': 'Weevils.jpg'
+                        } %}
+                        {% if pest.name in damage_image_map %}
+                            <img src="{{ url_for('public_assets', filename='images/damage/' + damage_image_map[pest.name]) }}" 
+                             alt="{{ pest.name }} damage example"
+                                 class="damage-photo">
+                        {% else %}
+                            <div class="ai-generated-notice">
+                                <i class="fas fa-robot"></i>
+                                <p>This pest was identified using AI. Damage images are not yet available.</p>
+                            </div>
+                        {% endif %}
+                        <p class="image-caption">Typical damage caused by {{ pest.name }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card treatment">
+                <div class="card-header">
+                    <i class="fas fa-seedling"></i>
+                    <h2>Organic Treatment</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        {% for treatment in pest.organic_treatment %}
+                        <li>{{ treatment }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card treatment">
+                <div class="card-header">
+                    <i class="fas fa-flask"></i>
+                    <h2>Chemical Treatment</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        {% for treatment in pest.chemical_treatment %}
+                        <li>{{ treatment }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card prevention full-width">
+                <div class="card-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h2>Prevention Tips</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        {% for tip in pest.prevention %}
+                        <li>{{ tip }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

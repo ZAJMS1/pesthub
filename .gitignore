@@ -1,0 +1,38 @@
+# Project specific
+data/
+datasets/
+model_checkpoints/
+venv/
+static/images/damage/
+static/images/training/
+static/
+
+# But allow public assets
+!public_assets/
+
+# User-uploaded dynamic pest images
+public_assets/images/dynamic_pests/*
+!public_assets/images/dynamic_pests/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+.env
+.venv
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+.DS_Store?
